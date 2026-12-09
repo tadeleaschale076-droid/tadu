@@ -3,22 +3,28 @@ import { createRoot } from "react-dom/client";
 
 const portraits = [
   {
-    src: "/images/tadele-portrait-1.jpg",
+    src: "/images/tadele-portrait-1.jpg?v=20261209",
     alt: "Tadele standing beside an academic display",
     width: 580,
     height: 1280
   },
   {
-    src: "/images/tadele-portrait-2.jpg",
+    src: "/images/tadele-portrait-2.jpg?v=20261209",
     alt: "Tadele standing in a blue hallway",
     width: 768,
     height: 1105
   },
   {
-    src: "/images/tadele-portrait-3.jpg",
-    alt: "Tadele seated indoors",
+    src: "/images/tadele-portrait-3.png?v=20261209",
+    alt: "Tadele in the third portrait",
     width: 768,
-    height: 1103
+    height: 1365
+  },
+  {
+    src: "/images/tadele-portrait-4.png?v=20261209",
+    alt: "Tadele in the fourth portrait",
+    width: 768,
+    height: 768
   }
 ];
 

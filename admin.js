@@ -60,7 +60,7 @@ function showLogin(message = "", success = false) {
   resetForm.hidden = true;
   logoutButton.hidden = true;
   authHeading.textContent = "Welcome back.";
-  authDescription.textContent = "Sign in with the admin email and password configured for this site.";
+  authDescription.textContent = "Sign in with the admin username and password configured for this site.";
   loginError.textContent = success ? "" : message;
   loginSuccess.textContent = success ? message : "";
   loginSuccess.hidden = !success || !message;
@@ -391,7 +391,7 @@ loginForm.addEventListener("submit", async event => {
   try {
     await api("/login", {
       method: "POST",
-      body: { email: form.get("email"), password: form.get("password") }
+      body: { username: form.get("username"), password: form.get("password") }
     });
     window.location.assign("/admin");
   } catch (error) {

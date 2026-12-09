@@ -15,7 +15,6 @@ const port = Number(process.env.PORT || 3000);
 const host = process.env.HOST || "0.0.0.0";
 const sessionLifetimeMs = 8 * 60 * 60 * 1000;
 const expectedAdminUsername = process.env.ADMIN_USERNAME || "admin";
-const expectedAdminEmail = (process.env.MY_RECEIVER_EMAIL || process.env.EMAIL_USER || "").trim().toLowerCase();
 
 for (const key of ["DATABASE_URL", "ADMIN_PASSWORD", "SESSION_SECRET"]) {
   if (!process.env[key]) {
@@ -341,19 +340,19 @@ adminRouter.use((_req, res, next) => {
 });
 
 adminRouter.post("/login", loginLimiter, requireSameOrigin, asyncRoute(async (req, res) => {
-  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+  const username = typeof req.body?.username === "string" ? req.body.username.trim() : "";
   const password = typeof req.body?.password === "string" ? req.body.password : "";
   const credentials = await runQuery(pool,
     "SELECT password_hash, session_version FROM admin_credentials WHERE username = ?",
     [expectedAdminUsername]
   );
-  const emailMatches = Boolean(expectedAdminEmail) && constantTimeEqual(email, expectedAdminEmail);
+  const usernameMatches = constantTimeEqual(username, expectedAdminUsername);
   const storedPasswordHash = credentials.rows[0]?.password_hash;
   const passwordMatches = storedPasswordHash
     ? await verifyPassword(password, storedPasswordHash)
     : constantTimeEqual(password, process.env.ADMIN_PASSWORD);
-  if (!emailMatches || !passwordMatches) {
-    return res.status(401).json({ error: "Email or password is incorrect." });
+  if (!usernameMatches || !passwordMatches) {
+    return res.status(401).json({ error: "Username or password is incorrect." });
   }
   const sessionVersion = credentials.rows[0]?.session_version || 0;
   const session = signSession(expectedAdminUsername, sessionVersion);

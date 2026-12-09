@@ -178,12 +178,12 @@
     .menu-toggle svg { width: 20px; height: 20px; }
 
     /* Hero */
-    .hero { position: relative; isolation: isolate; min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 86px 0 90px; overflow: hidden; }
+    .hero { position: relative; isolation: isolate; min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 86px 0 90px; overflow: hidden; background: #08131c url("/images/tadele-portrait-1.jpg?v=20261209") center 18% / cover no-repeat; }
     .hero::after {
       content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(17,45,65,.66), rgba(17,45,65,.5) 38%, rgba(17,45,65,.2) 62%, rgba(17,45,65,.05)),
-        linear-gradient(0deg, rgba(17,45,65,.16), transparent 28%, transparent 78%, rgba(17,45,65,.1));
+        linear-gradient(90deg, rgba(17,45,65,.42), rgba(17,45,65,.24) 38%, rgba(17,45,65,.08) 62%, rgba(17,45,65,.03)),
+        linear-gradient(0deg, rgba(17,45,65,.12), transparent 28%, transparent 78%, rgba(17,45,65,.06));
     }
     .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(265px, .7fr); gap: 65px; align-items: center; }
     .availability { margin-bottom: 24px; }
@@ -216,13 +216,18 @@
     .hero-meta { display: flex; gap: 21px; margin-top: 35px; color: var(--dim); font: 10px var(--mono); }
     .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
     .hero-meta svg { width: 13px; height: 13px; color: var(--blue); }
-    #hero-slideshow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #hero-slideshow {
+      position: fixed; inset: 0; z-index: 0;
+      width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none;
+    }
     .portrait-slideshow {
       position: relative; width: 100%; height: 100%; overflow: hidden;
+      background: #08131c;
     }
     .portrait-slide {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center 10%; filter: brightness(.95) saturate(.95);
+      object-fit: contain; object-position: center center; filter: brightness(.95) saturate(.95);
       opacity: 0; transform: translateX(28px) scale(1.015);
       transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
     }
@@ -961,6 +966,6 @@
       }).finally(() => { submit.disabled = false; });
     });
   </script>
-  <script defer src="/hero-slideshow.js"></script>
+  <script defer src="/hero-slideshow.js?v=20261209"></script>
 </body>
 </html>

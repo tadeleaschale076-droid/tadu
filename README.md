@@ -31,7 +31,7 @@ A Node.js/Express and MySQL portfolio with a public website, a protected admin d
 
 4. Open `http://localhost:3000`. The admin sign-in is at `http://localhost:3000/login`; the protected dashboard is at `http://localhost:3000/admin`.
 
-Sign in to the admin area using the email address configured in `MY_RECEIVER_EMAIL` (or `EMAIL_USER` if no recovery address is set) and the configured admin password. The internal admin username remains controlled by `ADMIN_USERNAME`; there is no public registration route.
+Sign in to the admin area using the username configured in `ADMIN_USERNAME` (defaults to `admin`) and the configured admin password. The email address in `MY_RECEIVER_EMAIL` is used for password recovery, not sign-in. There is no public registration route.
 
 ## Open from another device
 
