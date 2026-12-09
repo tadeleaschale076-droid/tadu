@@ -27,7 +27,7 @@ A Node.js/Express and MySQL portfolio with a public website, a protected admin d
    npm start
    ```
 
-   Starting the app builds the React full-screen Home background slideshow automatically. Its three optimized portrait images are served from `public/images`.
+   Starting the app builds the React full-screen Home background slideshow automatically. Its four portrait images are served from `public/images`.
 
 4. Open `http://localhost:3000`. The admin sign-in is at `http://localhost:3000/login`; the protected dashboard is at `http://localhost:3000/admin`.
 

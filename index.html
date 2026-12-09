@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script>
     (() => {
-      const path = window.location.pathname;
+      const path = window.location.pathname.replace(/\/+$/, "") || "/";
       const authRoutes = ["/login", "/admin", "/forgot-password", "/reset-password"];
       if (authRoutes.includes(path)) {
         const target = new URL("/admin.html", window.location.origin);

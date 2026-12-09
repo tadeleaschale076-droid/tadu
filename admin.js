@@ -1,5 +1,7 @@
 const apiBase = document.querySelector('meta[name="api-base"]')?.content || "";
-const effectiveRoute = new URLSearchParams(window.location.search).get("route") || window.location.pathname;
+const effectiveRoute = (
+  new URLSearchParams(window.location.search).get("route") || window.location.pathname
+).replace(/\/+$/, "") || "/";
 const loginScreen = document.querySelector("#login-screen");
 const dashboard = document.querySelector("#dashboard");
 const loginForm = document.querySelector("#login-form");

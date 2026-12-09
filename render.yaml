@@ -1,8 +1,15 @@
 services:
-  - type: static
-    name: taduportoflowweb
-    buildCommand: npm install && npm run build
+  - type: web
+    name: tadeleportfolio
+    runtime: static
+    rootDir: .
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
+    envVars:
+      - key: PUBLIC_API_URL
+        sync: false
     routes:
       - type: rewrite
         source: /*
