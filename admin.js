@@ -1,3 +1,5 @@
+const apiBase = document.querySelector('meta[name="api-base"]')?.content || "";
+const effectiveRoute = new URLSearchParams(window.location.search).get("route") || window.location.pathname;
 const loginScreen = document.querySelector("#login-screen");
 const dashboard = document.querySelector("#dashboard");
 const loginForm = document.querySelector("#login-form");
@@ -35,16 +37,16 @@ function showToast(message) {
 }
 
 async function api(path, { method = "GET", body } = {}) {
-  const options = { method, credentials: "same-origin", headers: { Accept: "application/json" } };
+  const options = { method, credentials: "include", headers: { Accept: "application/json" } };
   if (body !== undefined) {
     options.headers["Content-Type"] = "application/json";
     options.body = JSON.stringify(body);
   }
-  const response = await fetch(`/api/admin${path}`, options);
+  const response = await fetch(`${apiBase}/api/admin${path}`, options);
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status === 401 && path !== "/login" && path !== "/session") {
-      if (window.location.pathname === "/admin") window.location.replace("/login");
+      if (effectiveRoute === "/admin") window.location.replace("/login");
       else showLogin();
     }
     throw new Error(result.error || `Request failed (${response.status}).`);
@@ -551,11 +553,11 @@ document.querySelector("#refresh-messages").addEventListener("click", () => {
 });
 
 async function initialize() {
-  if (window.location.pathname === "/forgot-password") {
+  if (effectiveRoute === "/forgot-password") {
     showForgot();
     return;
   }
-  if (window.location.pathname === "/reset-password") {
+  if (effectiveRoute === "/reset-password") {
     const token = new URLSearchParams(window.location.search).get("token");
     if (!token) {
       showReset("Reset token is missing. Request a new reset link.");
@@ -568,7 +570,7 @@ async function initialize() {
   try {
     const session = await api("/session");
     if (session.authenticated) {
-      if (window.location.pathname === "/login") {
+      if (effectiveRoute === "/login") {
         window.location.replace("/admin");
         return;
       }
@@ -576,7 +578,7 @@ async function initialize() {
       await loadDashboardData();
       return;
     }
-    if (window.location.pathname === "/admin") {
+    if (effectiveRoute === "/admin") {
       window.location.replace("/login");
       return;
     }

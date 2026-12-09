@@ -2,6 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    (() => {
+      const path = window.location.pathname;
+      const authRoutes = ["/login", "/admin", "/forgot-password", "/reset-password"];
+      if (authRoutes.includes(path)) {
+        const target = new URL("/admin.html", window.location.origin);
+        target.searchParams.set("route", path);
+        new URLSearchParams(window.location.search).forEach((value, key) => {
+          target.searchParams.set(key, value);
+        });
+        window.location.replace(`${target.pathname}${target.search}`);
+        return;
+      }
+      const sectionRoutes = {
+        "/about": "about",
+        "/skills": "skills",
+        "/projects": "projects",
+        "/services": "services",
+        "/contact": "contact"
+      };
+      if (sectionRoutes[path]) {
+        window.history.replaceState(null, "", `/#${sectionRoutes[path]}`);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08131c">
   <meta name="description" content="Personal portfolio of a web developer building institutional web applications.">
@@ -858,7 +883,11 @@
 
     async function loadPortfolio() {
       try {
-        const response = await fetch("/api/portfolio", { headers: { Accept: "application/json" } });
+        const apiBase = document.querySelector('meta[name="api-base"]')?.content || "";
+        const response = await fetch(`${apiBase}/api/portfolio`, {
+          credentials: "include",
+          headers: { Accept: "application/json" }
+        });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Portfolio data could not be loaded.");
         Object.assign(PORTFOLIO_DATA.personal, result.personal);
@@ -946,8 +975,10 @@
       const values = new FormData(form);
       const submit = form.querySelector('[type="submit"]');
       submit.disabled = true;
-      fetch("/api/contact", {
+      const apiBase = document.querySelector('meta[name="api-base"]')?.content || "";
+      fetch(`${apiBase}/api/contact`, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: values.get("name"),

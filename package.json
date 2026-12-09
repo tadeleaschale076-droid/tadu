@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/hero-slideshow.jsx --bundle --minify --outfile=public/hero-slideshow.js",
+    "build": "esbuild src/hero-slideshow.jsx --bundle --minify --outfile=public/hero-slideshow.js && node scripts/build-static.js",
     "prestart": "npm run build",
     "predev": "npm run build",
     "start": "node server.js",

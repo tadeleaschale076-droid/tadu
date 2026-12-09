@@ -76,6 +76,25 @@ app.use(helmet({
     }
   }
 }));
+const allowedOrigins = (process.env.ALLOWED_ORIGIN || "")
+  .split(",")
+  .map(origin => origin.trim())
+  .filter(Boolean);
+
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  if (origin && allowedOrigins.includes(origin)) {
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Vary", "Origin");
+    res.set("Access-Control-Allow-Credentials", "true");
+    res.set("Access-Control-Allow-Headers", "Content-Type, Accept");
+    res.set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  }
+  if (req.method === "OPTIONS" && origin && allowedOrigins.includes(origin)) {
+    return res.sendStatus(204);
+  }
+  return next();
+});
 app.use(express.json({ limit: "32kb" }));
 
 const asyncRoute = handler => (req, res, next) => {
@@ -149,14 +168,19 @@ function cookieOptions(maxAge) {
   const parts = [
     `Path=/`,
     `Max-Age=${maxAge}`,
-    "HttpOnly",
-    "SameSite=Strict"
+    "HttpOnly"
   ];
+  if (process.env.ALLOWED_ORIGIN) parts.push("SameSite=None");
+  else parts.push("SameSite=Strict");
   if (process.env.NODE_ENV === "production") parts.push("Secure");
   return parts.join("; ");
 }
 
 function requireSameOrigin(req, res, next) {
+  const origin = req.get("origin");
+  if (origin && (process.env.ALLOWED_ORIGIN || "").split(",").map(value => value.trim()).includes(origin)) {
+    return next();
+  }
   if (req.get("sec-fetch-site") === "cross-site") {
     return res.status(403).json({ error: "Cross-site requests are not allowed." });
   }

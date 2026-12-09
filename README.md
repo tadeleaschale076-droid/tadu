@@ -76,3 +76,27 @@ Deploy the app alongside a managed MySQL or MariaDB database. Configure these en
 Build with `npm install` and start with `npm run db:init && npm start`. The initializer is idempotent and can also be run as a one-off release command. Alternatively, the included Dockerfile and `docker-compose.yml` run the app with MySQL.
 
 Place `ipes-screenshot.png` and `enesse-screenshot.png` beside `index.html` to use the provided screenshot paths. Both project cards have visual fallbacks if their images are not present.
+
+## Render static-site deployment
+
+This repository also includes a static build for the portfolio frontend:
+
+```sh
+npm install
+npm run build
+```
+
+Publish the generated `dist` directory as a Render Static Site. `render.yaml` configures the
+publish directory and rewrites `/*` to `/index.html`, preserving direct requests to `/login`,
+`/admin`, and the portfolio section routes.
+
+Login, logout, contact storage, project editing, and site settings require the existing Express
+API and MySQL database. Deploy `server.js` as a separate Render Web Service, then set these
+frontend and backend environment variables:
+
+- Static Site: `PUBLIC_API_URL=https://<your-deployed-api-host>` (do not include `/api`)
+- Web Service: `PUBLIC_URL=https://<your-static-site-host>`
+- Web Service: `ALLOWED_ORIGIN=https://<your-static-site-host>`
+
+Do not set `PUBLIC_API_URL` to `localhost` in production. If the static site and API use the
+same origin, leave `PUBLIC_API_URL` empty and the frontend uses relative `/api` URLs.
